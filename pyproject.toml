@@ -1,0 +1,27 @@
+[build-system]
+requires = ["scikit-build-core>=0.9", "pybind11>=2.11"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "astra-pro"
+version = "0.1.0"
+description = "Pure C++ (pybind11) RGB-D streamer for Orbbec Astra Pro (OpenNI2 + V4L2) with NumPy and zero-copy PyTorch output."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.21",
+]
+
+[project.optional-dependencies]
+torch = ["torch"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+astra-pro-check = "astra_pro.cli:main"
+
+[tool.scikit-build]
+cmake.version = ">=3.18"
+cmake.build-type = "Release"
+wheel.packages = ["python/astra_pro"]
+wheel.install-dir = "astra_pro"
+sdist.exclude = [".git", "build", "_skbuild", "*.egg-info"]

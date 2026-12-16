@@ -1,0 +1,13 @@
+build/
+_skbuild/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.so
+!third_party/openni2/**/*.so
+*.dylib
+*.dll
+.DS_Store
